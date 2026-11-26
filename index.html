@@ -9,7 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="is-loading">
+  <div class="kubus-loader" id="kubusLoader" aria-hidden="true">
+    <div class="kubus-loader__inner">
+      <div class="kubus-loader__frame"></div>
+      <div class="kubus-loader__meta">
+        <span>KUBUS</span>
+        <span class="kubus-loader__pct" id="kubusPct">00%</span>
+      </div>
+    </div>
+  </div>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="crosshair-cursor" aria-hidden="true"><span class="crosshair-cursor__box"></span></div>
 

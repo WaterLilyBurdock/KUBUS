@@ -4,6 +4,53 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --------------------------------------------------------------------------
+     Экран загрузки KUBUS (скрывается после готовности шрифтов/ресурсов)
+     -------------------------------------------------------------------------- */
+  const loader = document.getElementById('kubusLoader');
+  const loaderPct = document.getElementById('kubusPct');
+
+  const hideLoader = () => {
+    if (!loader || loader.dataset.hidden) return;
+    loader.dataset.hidden = '1';
+    if (loaderPct) loaderPct.textContent = '100%';
+    document.body.classList.remove('is-loading');
+
+    if (!prefersReducedMotion && typeof gsap !== 'undefined') {
+      gsap.to(loader, {
+        yPercent: -100,
+        duration: 0.55,
+        ease: 'power4.inOut',
+        onComplete: () => {
+          loader.remove();
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        },
+      });
+    } else {
+      loader.remove();
+    }
+  };
+
+  if (loader) {
+    if (prefersReducedMotion) {
+      hideLoader();
+    } else {
+      let pct = 12;
+      const timer = setInterval(() => {
+        pct = Math.min(92, pct + 14);
+        if (loaderPct) loaderPct.textContent = `${String(pct).padStart(2, '0')}%`;
+      }, 90);
+
+      const finish = () => {
+        clearInterval(timer);
+        hideLoader();
+      };
+
+      window.addEventListener('load', () => setTimeout(finish, 180), { once: true });
+      setTimeout(finish, 1500);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      Мобильное меню
      -------------------------------------------------------------------------- */
   const mobToggle = document.getElementById('mobToggle');
