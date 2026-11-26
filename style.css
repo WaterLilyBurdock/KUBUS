@@ -1,0 +1,864 @@
+/* ==========================================================================
+   KUBUS — Музей современной архитектуры и урбанистики
+   Швейцарская сетка · Светлая бумага · Инженерная типографика
+   ========================================================================== */
+
+:root {
+  --bg: #F3F2EE;
+  --paper: #FFFFFF;
+  --ink: #121212;
+  --muted: #666560;
+  --line: #121212;
+  --line-soft: rgba(18, 18, 18, 0.16);
+  --cobalt: #0047FF;
+  --signal: #FF3B00;
+
+  --font-display: 'Unbounded', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sidebar-w: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.55;
+  background: var(--bg);
+  padding-left: var(--sidebar-w);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { list-style: none; }
+
+/* ==========================================================================
+   Боковая архитектурная панель (уникальная навигация для site3)
+   ========================================================================== */
+.rail {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 300;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.rail__logo {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.rail__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+.rail__nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 6px 4px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.rail__nav a:hover,
+.rail__nav a.is-active {
+  color: var(--cobalt);
+}
+
+.rail__ticket {
+  width: 40px;
+  height: 40px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.rail__ticket:hover { background: var(--cobalt); }
+
+/* Мобильная верхняя шапка */
+.mob-bar {
+  display: none;
+}
+
+.mob-menu {
+  display: none;
+}
+
+/* Прогресс скролла и курсор-прицел */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: 3px;
+  background: var(--cobalt);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 500;
+  pointer-events: none;
+}
+
+.crosshair-cursor { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .crosshair-cursor {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+
+  .crosshair-cursor__box {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--cobalt);
+    transition: transform 0.25s var(--ease), background-color 0.2s;
+  }
+
+  .crosshair-cursor.is-hover .crosshair-cursor__box {
+    transform: rotate(45deg) scale(1.4);
+    background: rgba(0, 71, 255, 0.16);
+  }
+}
+
+/* ==========================================================================
+   Швейцарская сетка и типографика
+   ========================================================================== */
+.wrap {
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cobalt);
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 100svh;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-split__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vw, 56px);
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.hero-split__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hero-split__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.4vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 32px 0;
+}
+
+.hero-split__title span {
+  color: var(--cobalt);
+}
+
+.hero-split__foot {
+  display: grid;
+  gap: 20px;
+}
+
+.hero-split__lead {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.hero-split__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-split__right {
+  position: relative;
+  overflow: hidden;
+  background: #DCDAD3;
+}
+
+.hero-split__right img {
+  will-change: transform;
+}
+
+.hero-split__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+/* Кнопки (строгие прямоугольные / со скосом) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease);
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--solid:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+
+.btn--ghost {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   Асимметричная Bento-сетка павильонов (index.html)
+   ========================================================================== */
+.band {
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+.band__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.band__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.bento__cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.25s ease;
+}
+
+.bento__cell:hover {
+  background: #FAF9F6;
+}
+
+.bento__cell--wide { grid-column: span 7; }
+.bento__cell--side { grid-column: span 5; }
+.bento__cell--half { grid-column: span 6; }
+
+.bento__img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #E5E3DC;
+}
+
+.bento__img img {
+  transition: transform 0.7s var(--ease);
+}
+
+.bento__cell:hover .bento__img img {
+  transform: scale(1.04);
+}
+
+.bento__body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bento__body h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.bento__body p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.bento__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cobalt);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Интерактивный переключатель этажей (index.html)
+   ========================================================================== */
+.floor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.floor-tab {
+  flex: 1 1 200px;
+  padding: 18px 22px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.floor-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.floor-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.floor-stage__img {
+  aspect-ratio: 16 / 10;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.floor-stage__info {
+  padding: clamp(24px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.floor-stage__info h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+}
+
+.floor-stage__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.floor-stage__specs span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   Внутренние страницы: шапка, список с липким превью (exhibitions.html)
+   ========================================================================== */
+.sub-header {
+  padding: clamp(48px, 6vw, 84px) clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.sub-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 12px;
+}
+
+.sub-header p {
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.ex-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.pill.is-active,
+.pill:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--paper);
+}
+
+.search-input {
+  min-width: 250px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--font-body);
+  outline: none;
+}
+
+.ex-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.ex-list {
+  border-top: 1px solid var(--line);
+}
+
+.ex-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background-color 0.2s ease, padding-left 0.25s var(--ease);
+}
+
+.ex-row:hover,
+.ex-row.is-current {
+  background: #ECEAE3;
+  padding-left: 22px;
+}
+
+.ex-row.is-hidden { display: none; }
+
+.ex-row__num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cobalt);
+}
+
+.ex-row__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ex-row__sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.ex-sticky {
+  position: sticky;
+  top: 28px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.ex-sticky__img {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: #E5E3DC;
+}
+
+.ex-sticky__body {
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Билеты и карта комплекса (tickets.html)
+   ========================================================================== */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.box {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.box h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper button {
+  width: 30px; height: 30px;
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.stepper button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.addons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.addon-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.addon-chip.is-active {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--paper);
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.total-line strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--cobalt);
+}
+
+.field-stack {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.field-stack input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  outline: none;
+}
+
+.e-ticket {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px dashed var(--cobalt);
+  background: rgba(0, 71, 255, 0.05);
+  display: none;
+}
+
+.e-ticket.is-visible { display: block; }
+
+.plan-svg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  margin-bottom: 16px;
+}
+
+.zone {
+  fill: #FFFFFF;
+  stroke: #121212;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
+
+.zone:hover,
+.zone.is-active {
+  fill: rgba(0, 71, 255, 0.16);
+  stroke: var(--cobalt);
+}
+
+/* ==========================================================================
+   О музее, таймлайн и FAQ (about.html)
+   ========================================================================== */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.timeline__item {
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.timeline__year {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--cobalt);
+  margin-bottom: 10px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.faq-btn {
+  width: 100%;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-weight: 600;
+}
+
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s var(--ease);
+}
+
+.faq-panel p {
+  padding: 0 22px 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   Футер
+   ========================================================================== */
+.footer {
+  padding: 32px clamp(20px, 4vw, 56px);
+  background: var(--paper);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer__links a:hover { color: var(--cobalt); }
+
+/* ==========================================================================
+   Адаптив и prefers-reduced-motion
+   ========================================================================== */
+@media (max-width: 980px) {
+  body { padding-left: 0; padding-top: 58px; }
+  .rail { display: none; }
+  .scroll-progress { left: 0; top: 58px; }
+
+  .mob-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 58px;
+    z-index: 300;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mob-bar__logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .mob-menu {
+    position: fixed;
+    inset: 58px 0 0;
+    z-index: 290;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    gap: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .mob-menu.is-open { opacity: 1; pointer-events: auto; }
+  .mob-menu a { font-family: var(--font-display); font-size: 1.6rem; }
+
+  .hero-split,
+  .floor-stage,
+  .ex-layout,
+  .two-col,
+  .timeline { grid-template-columns: 1fr; }
+
+  .hero-split__left { border-right: 0; border-bottom: 1px solid var(--line); }
+  .floor-stage__img { border-right: 0; border-bottom: 1px solid var(--line); }
+  .bento__cell--wide,
+  .bento__cell--side,
+  .bento__cell--half { grid-column: span 12; }
+  .ex-sticky { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .crosshair-cursor,
+  .scroll-progress { display: none !important; }
+}

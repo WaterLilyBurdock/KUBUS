@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUBUS — Музей современной архитектуры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="crosshair-cursor" aria-hidden="true"><span class="crosshair-cursor__box"></span></div>
+
+  <!-- Боковая вертикальная панель навигации -->
+  <aside class="rail">
+    <a href="index.html" class="rail__logo">KUBUS</a>
+    <nav class="rail__nav" aria-label="Основная навигация">
+      <a href="index.html" class="is-active">01 Главная</a>
+      <a href="exhibitions.html">02 Экспозиции</a>
+      <a href="tickets.html">03 Билеты</a>
+      <a href="about.html">04 О музее</a>
+    </nav>
+    <a href="tickets.html" class="rail__ticket" aria-label="Купить билет">Б</a>
+  </aside>
+
+  <!-- Мобильная шапка -->
+  <div class="mob-bar">
+    <a href="index.html" class="mob-bar__logo">KUBUS</a>
+    <button type="button" id="mobToggle">Меню</button>
+  </div>
+  <div class="mob-menu" id="mobMenu">
+    <a href="index.html">01 / Главная</a>
+    <a href="exhibitions.html">02 / Экспозиции</a>
+    <a href="tickets.html">03 / Билеты и план</a>
+    <a href="about.html">04 / О музее</a>
+  </div>
+
+  <main>
+    <!-- Split-Screen Hero -->
+    <section class="hero-split">
+      <div class="hero-split__left">
+        <div class="hero-split__top">
+          <span>МУЗЕЙ АРХИТЕКТУРЫ</span>
+          <span>55.7558° N / 37.6173° E</span>
+        </div>
+
+        <div>
+          <span class="mono-tag">[ СЕЗОН 2026 · БИЕННАЛЕ ]</span>
+          <h1 class="hero-split__title">
+            ФОРМА,<br />БЕТОН И<br /><span>ПРОСТРАНСТВО</span>
+          </h1>
+        </div>
+
+        <div class="hero-split__foot">
+          <p class="hero-split__lead">
+            Музей современной архитектуры и урбанистики: четыре павильона с макетами зданий, оригинальными чертежами и инсталляциями о будущем городов.
+          </p>
+          <div class="hero-split__actions">
+            <a href="exhibitions.html" class="btn btn--solid">Смотреть экспозиции →</a>
+            <a href="tickets.html" class="btn btn--ghost">Купить билет</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-split__right">
+        <img
+          src="images/hero-hall.jpg"
+          alt="Светлый зал музея современной архитектуры"
+          data-fallback="KUBUS · Главный зал"
+        />
+        <div class="hero-split__caption">
+          <span>ПАВИЛЬОН A · АТРИУМ</span>
+          <span>ЕЖЕДНЕВНО 10:00 – 21:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Асимметричная Bento-сетка -->
+    <section class="band">
+      <div class="band__head reveal">
+        <div>
+          <span class="mono-tag">[ 01 / ТЕКУЩАЯ ПРОГРАММА ]</span>
+          <h2 class="band__title">Ключевые павильоны</h2>
+        </div>
+        <a href="exhibitions.html" class="btn btn--ghost">Весь каталог →</a>
+      </div>
+
+      <div class="bento">
+        <a href="exhibitions.html" class="bento__cell bento__cell--wide reveal">
+          <div class="bento__img">
+            <img
+              src="images/concrete.jpg"
+              alt="Бетонный фасад павильона брутализма"
+              data-fallback="Геометрия бетона"
+              loading="lazy"
+            />
+          </div>
+          <div class="bento__body">
+            <h3>Геометрия бетона</h3>
+            <p>Крупноформатные макеты бруталистских зданий 1960–1980-х годов и архивная фотография фасадов.</p>
+            <div class="bento__foot"><span>ПАВИЛЬОН A</span><span>ОТКРЫТЬ →</span></div>
+          </div>
+        </a>
+
+        <a href="exhibitions.html" class="bento__cell bento__cell--side reveal">
+          <div class="bento__img">
+            <img
+              src="images/glass.jpg"
+              alt="Стеклянный фасад современного небоскрёба"
+              data-fallback="Стекло и сталь"
+              loading="lazy"
+            />
+          </div>
+          <div class="bento__body">
+            <h3>Стекло и несущий каркас</h3>
+            <p>Инженерные решения современных высотных башен и атриумов.</p>
+            <div class="bento__foot"><span>ПАВИЛЬОН B</span><span>ОТКРЫТЬ →</span></div>
+          </div>
+        </a>
+
+        <a href="exhibitions.html" class="bento__cell bento__cell--half reveal">
+          <div class="bento__img">
+            <img
+              src="images/blueprints.jpg"
+              alt="Архитектурные чертежи и макетирование"
+              data-fallback="Архив чертежей"
+              loading="lazy"
+            />
+          </div>
+          <div class="bento__body">
+            <h3>Архив кальки и туши</h3>
+            <p>Оригинальные градостроительные планы, разрезы и эскизы доцифровой эпохи.</p>
+            <div class="bento__foot"><span>ПАВИЛЬОН B</span><span>ОТКРЫТЬ →</span></div>
+          </div>
+        </a>
+
+        <a href="exhibitions.html" class="bento__cell bento__cell--half reveal">
+          <div class="bento__img">
+            <img
+              src="images/wood.jpg"
+              alt="Современный павильон из дерева и стекла"
+              data-fallback="Дерево и город"
+              loading="lazy"
+            />
+          </div>
+          <div class="bento__body">
+            <h3>Дерево в масштабе города</h3>
+            <p>Жилые модули из клееного бруса и сценарии устойчивой застройки.</p>
+            <div class="bento__foot"><span>ПАВИЛЬОН C</span><span>ОТКРЫТЬ →</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Интерактивный переключатель этажей -->
+    <section class="band">
+      <div class="band__head reveal">
+        <div>
+          <span class="mono-tag">[ 02 / ЭКСКУРСИЯ ПО УРОВНЯМ ]</span>
+          <h2 class="band__title">Три этажа экспозиции</h2>
+        </div>
+      </div>
+
+      <div class="floor-tabs">
+        <button type="button" class="floor-tab is-active" data-floor="1">ЭТАЖ 01 · БЕТОН</button>
+        <button type="button" class="floor-tab" data-floor="2">ЭТАЖ 02 · СТЕКЛО</button>
+        <button type="button" class="floor-tab" data-floor="3">ЭТАЖ 03 · ДЕРЕВО</button>
+      </div>
+
+      <div class="floor-stage">
+        <div class="floor-stage__img">
+          <img
+            id="floorImg"
+            src="images/concrete.jpg"
+            alt="Этаж 01 · Бетон и монолит"
+            data-fallback="Этаж 01"
+          />
+        </div>
+        <div class="floor-stage__info">
+          <h3 id="floorTitle">Этаж 01 · Бетон и монолит</h3>
+          <p id="floorDesc" style="color: var(--muted);">
+            Экспозиция брутализма 1960–1980-х годов: макеты в масштабе 1:25, архивные чертежи и бетонные рельефы.
+          </p>
+          <div class="floor-stage__specs" id="floorSpecs">
+            <span>1 100 м²</span>
+            <span>14 макетов</span>
+            <span>Бетон / Камень</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>KUBUS · МУЗЕЙ СОВРЕМЕННОЙ АРХИТЕКТУРЫ</span>
+    <div class="footer__links">
+      <a href="exhibitions.html">Экспозиции</a>
+      <a href="tickets.html">Билеты</a>
+      <a href="about.html">О музее</a>
+    </div>
+    <span>2026</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
